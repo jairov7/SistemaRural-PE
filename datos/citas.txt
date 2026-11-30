@@ -1,0 +1,3 @@
+codigo|codigo_paciente|codigo_personal|fecha_hora|servicio|estado|motivo|tratamiento
+C-0001|HC-0001|PS-0001|2026-11-30 08:00:00|Medicina general|PROGRAMADA||
+C-0002|HC-0002|PS-0002|2026-12-03 10:00:00|Medicina general|PROGRAMADA||

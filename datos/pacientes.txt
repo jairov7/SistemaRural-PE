@@ -1,0 +1,3 @@
+codigo|dni_hash|dni_mascara|nombres|apellidos|fecha_nacimiento
+HC-0001|a1e177ffbd143ed2451572262beadf2d836fd54c7cd71dea5411a042c4b3320b|*****678|Juan|Perez|2000-02-03
+HC-0002|c107ee8cc5ee3ffbe712b6cf04b333a0f6c31ce19745436242e9dc5c0480c29d|*****111|Javier|Flores|2001-08-08

@@ -1,17 +1,15 @@
 # SistemaRural-PE
+Sistema de escritorio (Python + Tkinter) para el Centro de Salud Rural «Santa Rosa» (Chugur, Cajamarca).
+Registra pacientes, personal, citas y atenciones, y genera reportes de gestión. Aplica los cinco principios SOLID
+y guarda los datos en archivos TXT (el DNI solo como hash y máscara, Ley N.° 29733).
 
-Módulo de escritorio (Python 3.8 o superior + tkinter) para el Centro de Salud Rural
-«Santa Rosa» (Chugur, Cajamarca): registra pacientes, personal de salud, citas y atenciones,
-y genera reportes de gestión sanitaria. Funciona sin conexión y guarda los datos en archivos CSV.
+## Ejecutar
+    python main.py          # requiere Python 3.8+ (Tkinter incluido; en Linux: sudo apt install python3-tk)
+    pip install -r requirements.txt
+    pytest -v               # 21 pruebas
 
-## Cómo ejecutar
-1. Abrir la carpeta del proyecto en VS Code.
-2. Abrir `sistema_rural.py` y ejecutarlo (botón Run) o, en la terminal: `python sistema_rural.py`.
-
-## Pruebas
-    pip install pytest
-    pytest -v
-
-## Datos personales (Ley N.° 29733)
-El DNI se guarda como hash con sal y como máscara (*****123). La carpeta `datos/` se crea sola
-y no se sube al repositorio. Todos los datos de prueba son ficticios.
+## Estructura
+- `sistema_rural/modelos`, `repositorios`, `servicios`, `vistas`: capas del sistema
+- `main.py`: raíz de composición (inyección de dependencias)
+- `docs/uml`: diagramas UML de SRP, OCP, LSP, ISP y DIP (`python docs/uml/generar_uml.py`, requiere Graphviz)
+- `datos/`: archivos TXT generados al ejecutar (no se sube a Git)
