@@ -1,0 +1,25 @@
+digraph G {
+rankdir=TB; nodesep=0.55; ranksep=0.8; splines=true;
+labelloc=t; fontsize=16; fontname="DejaVu Sans Bold"; label="UML – SRP: una clase, una responsabilidad";
+node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10];
+nota [shape=note, style=filled, fillcolor="#FFF9C4", fontsize=10, label="Interfaz → VentanaPrincipal\lReglas del negocio → PersonaService, CitaService\lDatos y validación → Paciente, Cita\lPersistencia → TxtRepositorio\lSeguridad del DNI → ProtectorDNI\l"];
+ui [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>VentanaPrincipal</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">iniciar()<BR ALIGN="LEFT"/>abrir_pacientes(padre)<BR ALIGN="LEFT"/>abrir_citas(padre)<BR ALIGN="LEFT"/>abrir_reportes(padre)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ps [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>PersonaService</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- _pacientes: Repositorio<BR ALIGN="LEFT"/>- _personal: Repositorio<BR ALIGN="LEFT"/>- _protector: ProtectorIdentidad<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">registrar_paciente(dni, nombres, apellidos, fecha_nacimiento)<BR ALIGN="LEFT"/>registrar_personal(dni, nombres, apellidos, cargo, colegiatura)<BR ALIGN="LEFT"/>listar_pacientes()<BR ALIGN="LEFT"/>nombre(codigo)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+cs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>CitaService</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- _citas: Repositorio<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">programar_cita(dni, codigo_personal, fecha_hora, servicio)<BR ALIGN="LEFT"/>actualizar_cita(codigo, nuevo_estado, motivo, tratamiento)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+pac [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>Paciente</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># _fecha_nacimiento: date<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">detalle(): str<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+cita [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>Cita</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># _estado: str<BR ALIGN="LEFT"/># _fecha_hora: datetime<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">cambiar_estado(nuevo, motivo, tratamiento)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+txt [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>TxtRepositorio</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- _ruta: str<BR ALIGN="LEFT"/>- _datos: dict<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">listar()<BR ALIGN="LEFT"/>obtener(codigo)<BR ALIGN="LEFT"/>guardar(entidad)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+prot [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>ProtectorDNI</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- __sal: str<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">hash(dni)<BR ALIGN="LEFT"/>mascara(dni)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+repi [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>Repositorio</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">listar()<BR ALIGN="LEFT"/>obtener(codigo)<BR ALIGN="LEFT"/>guardar(entidad)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+proi [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>ProtectorIdentidad</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">hash(dni)<BR ALIGN="LEFT"/>mascara(dni)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ui -> ps [arrowhead=vee, label="  usa"];
+ui -> cs [arrowhead=vee, label="  usa"];
+ps -> pac [arrowhead=vee, style=dashed, label="  crea"];
+cs -> cita [arrowhead=vee, style=dashed, label="  crea"];
+ps -> repi [arrowhead=vee, style=dashed, label="  persiste mediante"];
+cs -> repi [arrowhead=vee, style=dashed];
+txt -> repi [arrowhead=empty, style=dashed];
+ps -> proi [arrowhead=vee, style=dashed, label="  protege el DNI mediante"];
+prot -> proi [arrowhead=empty, style=dashed];
+}

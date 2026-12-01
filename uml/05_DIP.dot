@@ -1,0 +1,31 @@
+digraph G {
+rankdir=BT; nodesep=0.55; ranksep=0.8; splines=true;
+labelloc=t; fontsize=16; fontname="DejaVu Sans Bold"; label="UML – DIP: los servicios dependen de abstracciones";
+node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10];
+nota [shape=note, style=filled, fillcolor="#FFF9C4", fontsize=10, label="Los servicios (alto nivel) no importan TxtRepositorio ni ProtectorDNI.\lmain.py elige las implementaciones y las inyecta por el constructor.\l"];
+ps [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>PersonaService</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ registrar_paciente(...)<BR ALIGN="LEFT"/>+ registrar_personal(...)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+cs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>CitaService</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ programar_cita(...)<BR ALIGN="LEFT"/>+ actualizar_cita(...)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+rs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>ReporteService</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ generar(tipo, desde, hasta)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+rep [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>Repositorio</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ listar()<BR ALIGN="LEFT"/>+ obtener(codigo)<BR ALIGN="LEFT"/>+ guardar(entidad)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+pro [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>ProtectorIdentidad</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ hash(dni)<BR ALIGN="LEFT"/>+ mascara(dni)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+lec [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>LectorRepositorio</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ listar()<BR ALIGN="LEFT"/>+ obtener(codigo)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+txt [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>TxtRepositorio</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ guardar(entidad)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+mem [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>MemoriaRepositorio</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ guardar(entidad)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+pdni [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>ProtectorDNI</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- __sal: str<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ hash(dni)<BR ALIGN="LEFT"/>+ mascara(dni)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+main [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D5F5E3"><FONT POINT-SIZE="9">«raíz de composición»</FONT><BR/><B>main.py</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">construir_aplicacion()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ps -> rep [arrowhead=vee, label="  depende de"];
+cs -> rep [arrowhead=vee];
+rs -> lec [arrowhead=vee];
+rep -> lec [arrowhead=empty];
+ps -> pro [arrowhead=vee];
+cs -> pro [arrowhead=vee];
+txt -> rep [arrowhead=empty, style=dashed];
+mem -> rep [arrowhead=empty, style=dashed];
+pdni -> pro [arrowhead=empty, style=dashed];
+main -> txt [arrowhead=vee, style=dashed, label="  crea"];
+main -> pdni [arrowhead=vee, style=dashed];
+main -> ps [arrowhead=vee, style=dashed, label="  inyecta"];
+main -> cs [arrowhead=vee, style=dashed];
+main -> rs [arrowhead=vee, style=dashed];
+}

@@ -1,0 +1,17 @@
+digraph G {
+rankdir=TB; nodesep=0.55; ranksep=0.8; splines=true;
+labelloc=t; fontsize=16; fontname="DejaVu Sans Bold"; label="Arquitectura por capas de SistemaRural-PE";
+node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10];
+v [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>Vistas (Tkinter)</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">VentanaPrincipal<BR ALIGN="LEFT"/>formulario()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+s [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><B>Servicios (reglas del negocio)</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">PersonaService<BR ALIGN="LEFT"/>CitaService<BR ALIGN="LEFT"/>ReporteService<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+m [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>Modelos (datos y validación)</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">Persona · Paciente · PersonalSalud<BR ALIGN="LEFT"/>Cita<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+i [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D5F5E3"><B>Interfaces (abstracciones)</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">LectorRepositorio · EscritorRepositorio · Repositorio<BR ALIGN="LEFT"/>ProtectorIdentidad<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+r [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>Implementaciones</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">TxtRepositorio · MemoriaRepositorio<BR ALIGN="LEFT"/>ProtectorDNI<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+f [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><FONT POINT-SIZE="9">«datos»</FONT><BR/><B>Archivos TXT</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">pacientes.txt<BR ALIGN="LEFT"/>personal.txt<BR ALIGN="LEFT"/>citas.txt<BR ALIGN="LEFT"/>sal.key<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+v -> s [arrowhead=vee, label="  invoca"];
+s -> m [arrowhead=vee, label="  usa"];
+s -> i [arrowhead=vee, label="  depende de"];
+r -> i [arrowhead=empty, style=dashed, label="  implementa"];
+r -> f [arrowhead=vee, label="  lee / escribe"];
+}

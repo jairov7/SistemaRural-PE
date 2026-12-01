@@ -1,0 +1,20 @@
+digraph G {
+rankdir=BT; nodesep=0.55; ranksep=0.8; splines=true;
+labelloc=t; fontsize=16; fontname="DejaVu Sans Bold"; label="UML – LSP: las subclases sustituyen a su clase base";
+node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10];
+nota [shape=note, style=filled, fillcolor="#FFF9C4", fontsize=10, label="Contrato de Persona: detalle() siempre devuelve un texto no vacío.\lContrato de Repositorio: obtener() devuelve la entidad o None.\lPaciente y PersonalSalud se usan donde se espera una Persona;\lTxtRepositorio y MemoriaRepositorio donde se espera un Repositorio.\l"];
+per [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><I><B>Persona</B></I></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># _codigo: str<BR ALIGN="LEFT"/># _dni_hash: str<BR ALIGN="LEFT"/># _nombres: str<BR ALIGN="LEFT"/># _apellidos: str<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ nombre_completo: str<BR ALIGN="LEFT"/>+ detalle(): str {abstract}<BR ALIGN="LEFT"/>+ a_diccionario(): dict<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+pac [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>Paciente</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># _fecha_nacimiento: date<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ detalle(): str  «edad»<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ps [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>PersonalSalud</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"># _cargo: str<BR ALIGN="LEFT"/># _colegiatura: str<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ detalle(): str  «cargo»<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+repo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>Repositorio</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ listar(): list<BR ALIGN="LEFT"/>+ obtener(codigo): entidad | None<BR ALIGN="LEFT"/>+ guardar(entidad)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+txt [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>TxtRepositorio</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- _ruta: str<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ listar()<BR ALIGN="LEFT"/>+ obtener(codigo)<BR ALIGN="LEFT"/>+ guardar(entidad)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+mem [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>MemoriaRepositorio</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- _datos: dict<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ listar()<BR ALIGN="LEFT"/>+ obtener(codigo)<BR ALIGN="LEFT"/>+ guardar(entidad)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+svc [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>PersonaService</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ listar_pacientes()<BR ALIGN="LEFT"/>+ nombre(codigo)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+pac -> per [arrowhead=empty];
+ps -> per [arrowhead=empty];
+txt -> repo [arrowhead=empty, style=dashed];
+mem -> repo [arrowhead=empty, style=dashed];
+svc -> repo [arrowhead=vee, style=dashed, label="  usa"];
+svc -> per [arrowhead=vee, style=dashed, label="  usa"];
+}

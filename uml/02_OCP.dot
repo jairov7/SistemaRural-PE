@@ -1,0 +1,18 @@
+digraph G {
+rankdir=BT; nodesep=0.55; ranksep=0.8; splines=true;
+labelloc=t; fontsize=16; fontname="DejaVu Sans Bold"; label="UML – OCP: abierto a la extensión, cerrado a la modificación";
+node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10];
+nota [shape=note, style=filled, fillcolor="#FFF9C4", fontsize=10, label="Agregar un reporte = crear una clase nueva\ly pasarla a ReporteService.\lReporteService y los reportes existentes\lNO se modifican.\l"];
+rep [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D6EAF8"><I><B>Reporte</B></I></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ NOMBRE: str<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ calcular(citas, desde, hasta): dict {abstract}<BR ALIGN="LEFT"/>+ generar(citas, desde, hasta): (str, dict)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+r1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>ResumenGestion</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ calcular(citas, desde, hasta)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+r2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>AtencionesPorServicio</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ calcular(citas, desde, hasta)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+r3 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>CitasPorEstado</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ calcular(citas, desde, hasta)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+r4 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#D5F5E3"><FONT POINT-SIZE="9">«extensión futura»</FONT><BR/><B>NuevoReporte</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ calcular(citas, desde, hasta)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+srv [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEEEEE"><B>ReporteService</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- _citas: LectorRepositorio<BR ALIGN="LEFT"/>- _reportes: dict<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ tipos(): tuple<BR ALIGN="LEFT"/>+ generar(tipo, desde, hasta)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+r1 -> rep [arrowhead=empty];
+r2 -> rep [arrowhead=empty];
+r3 -> rep [arrowhead=empty];
+r4 -> rep [arrowhead=empty, style=dashed];
+rep -> srv [arrowhead=odiamond, label="  recibe la lista de reportes   1..*"];
+}
